@@ -49,7 +49,7 @@
     "on-click": "python3 ~/.config/waybar/notifications.py"
   },
   "clock": {
-    "format": "<span foreground='#ffbf47'></span>  {:%H:%M   ·   %a  %d/%m}",
+    "format": "  {:%H:%M   ·   %a  %d/%m}",
     "tooltip-format": "<tt>{calendar}</tt>"
   },
   "cpu": {

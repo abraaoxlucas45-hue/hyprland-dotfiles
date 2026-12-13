@@ -9,9 +9,9 @@
   text-shadow: none;
 }
 window#waybar {
-  background: alpha(@atlas_base, 0.97);
+  background: transparent;
   color: @atlas_foreground;
-  border: 1px solid @atlas_edge;
+  border: 1px solid transparent;
   border-radius: 15px;
 }
 tooltip { background: @atlas_panel; border: 1px solid @atlas_edge; border-radius: 12px; }
@@ -27,18 +27,18 @@ tooltip label { color: @atlas_foreground; padding: 6px; }
 #custom-lock { background: @atlas_selected; color: @atlas_accent; }
 #custom-apps:hover, #custom-lock:hover { background: @atlas_bright; color: @atlas_ink; }
 #workspaces button {
-  color: #aaa8ae;
+  color: @atlas_bright;
   background: transparent;
   margin: 6px 1px;
   padding: 0 9px;
   border-radius: 9px;
   transition: background-color 160ms ease;
 }
-#workspaces button:hover { background: @atlas_selected; color: white; }
+#workspaces button:hover { background: @atlas_selected; color: @atlas_foreground; }
 #workspaces button.active { background: @atlas_selected; color: @atlas_accent; padding: 0 14px; }
 #workspaces button.urgent { background: #843f42; color: white; }
-#window { color: #c0bec5; margin-left: 13px; font-weight: 400; }
-#clock { padding: 0 17px; font-size: 14px; font-weight: 700; }
+#window { color: @atlas_foreground; margin-left: 13px; font-weight: 400; }
+#clock { color: @atlas_accent; padding: 0 17px; font-size: 14px; font-weight: 700; }
 #cpu, #temperature, #memory, #pulseaudio, #bluetooth, #network, #battery {
   background: @atlas_panel;
   margin: 5px 0;
@@ -46,21 +46,21 @@ tooltip label { color: @atlas_foreground; padding: 6px; }
 }
 #cpu, #pulseaudio { border-radius: 10px 0 0 10px; padding-left: 13px; }
 #memory, #network { border-radius: 0 10px 10px 0; padding-right: 13px; }
-#temperature { color: @atlas_accent; }
-#cpu, #memory { color: #d5d4de; }
+#network, #temperature { color: @atlas_accent; }
+#cpu, #memory { color: @atlas_bright; }
 #pulseaudio, #battery { margin-left: 7px; }
 #pulseaudio { color: @atlas_accent; }
 #pulseaudio:hover { background: @atlas_selected; }
-#battery { border-radius: 10px; color: #a9dfbd; }
+#battery { border-radius: 10px; color: @atlas_bright; }
 #battery.warning { color: #FFBF47; }
-#pulseaudio.muted, #network.disconnected { color: #b1adb7; }
+#pulseaudio.muted, #network.disconnected { color: mix(@atlas_foreground, @atlas_panel, 0.30); }
 #temperature.critical, #battery.critical { color: #ff8888; }
 
-#bluetooth { color: #83bfff; }
-#bluetooth.off, #bluetooth.disabled { color: #b1adb7; }
+#bluetooth { color: @atlas_accent; }
+#bluetooth.off, #bluetooth.disabled { color: mix(@atlas_foreground, @atlas_panel, 0.30); }
 #bluetooth:hover { background: @atlas_selected; }
 #tray { margin-right: 10px; }
-#pulseaudio.mic { margin-left: 0; padding: 0 9px; border-radius: 0; color: #aadbbb; }
+#pulseaudio.mic { margin-left: 0; padding: 0 9px; border-radius: 0; color: @atlas_bright; }
 #pulseaudio.mic.source-muted { color: #ff8888; }
 #custom-notifications {
   color: @atlas_accent;
@@ -79,3 +79,7 @@ tooltip label { color: @atlas_foreground; padding: 6px; }
   border-radius: 10px;
 }
 #custom-updates:hover { background: @atlas_selected; }
+
+#clock, #window, #workspaces button label {
+  text-shadow: 0 1px 2px black, 0 0 3px alpha(@atlas_base, 0.95);
+}

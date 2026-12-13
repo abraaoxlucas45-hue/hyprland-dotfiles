@@ -9,19 +9,23 @@ folder = home / 'Imagens/wallpapers'
 current = home / '.config/hypr/wallpaper_effects/.wallpaper_current'
 cache = home / '.cache/atlas-wall'
 cache.mkdir(parents=True, exist_ok=True)
-lock = (cache/'lock').open('w')
+worker = '--cache' in sys.argv
+lock = (cache / ('cache.lock' if worker else 'lock')).open('w')
 try:
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except BlockingIOError:
     sys.exit()
 
-def thumbnail(p):
+def thumbnail_path(p):
     key = hashlib.sha256(f'{p}:{p.stat().st_mtime_ns}'.encode()).hexdigest()
-    dest = cache / (key+'.jpg')
+    return cache / (key+'.jpg')
+
+def thumbnail(p):
+    dest = thumbnail_path(p)
     if not dest.exists():
         tmp = dest.with_suffix('.tmp.jpg')
         result = sp.run(['magick','-limit','thread','1',str(p)+'[0]','-auto-orient',
-                         '-thumbnail','384x216^','-gravity','center','-extent','384x216',str(tmp)])
+                         '-thumbnail','384x216^','-gravity','center','-extent','384x216',str(tmp)], timeout=20)
         if result.returncode:
             return None
         tmp.replace(dest)
@@ -125,8 +129,29 @@ def main():
         apply(current)
         return
     files = sorted(p for p in folder.rglob('*') if p.suffix.lower() in {'.jpg','.jpeg','.png','.webp'} and p.is_file())
-    with ThreadPoolExecutor(3) as pool:
-        items = [(p,t) for p,t in zip(files,pool.map(thumbnail,files)) if t]
+    if worker:
+        with ThreadPoolExecutor(2) as pool:
+            for future in [pool.submit(thumbnail, p) for p in files]:
+                try:
+                    future.result()
+                except (OSError, sp.TimeoutExpired):
+                    continue
+        return
+
+    items = []
+    missing = False
+    for p in files:
+        try:
+            icon = thumbnail_path(p)
+        except OSError:
+            continue
+        if not icon.exists():
+            missing = True
+            icon = p
+        items.append((p, icon))
+    if missing and '--test' not in sys.argv:
+        sp.Popen([sys.executable, __file__, '--cache'], start_new_session=True,
+                 stdin=sp.DEVNULL, stdout=sp.DEVNULL, stderr=sp.DEVNULL)
     if not items:
         raise RuntimeError('Nenhuma imagem encontrada')
     rows = ''.join(p.stem.replace('\n',' ')+'\0icon\x1f'+str(t)+'\n' for p,t in items)

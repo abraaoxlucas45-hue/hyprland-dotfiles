@@ -19,7 +19,7 @@ hl.config({
             inactive_border="rgba("..atlas[3].."aa)"
         }
     },
-    decoration={rounding=8, blur={enabled=true,size=3,passes=1}, shadow={enabled=false}},
+    decoration={rounding=8, blur={enabled=true,size=5,passes=3}, shadow={enabled=false}},
     dwindle={preserve_split=true},
     misc={disable_hyprland_logo=true, disable_splash_rendering=true, background_color="rgb(000000)"},
     input={kb_layout="br", kb_model="abnt2", touchpad={tap_to_click=true, natural_scroll=false}}
@@ -158,3 +158,4 @@ hl.window_rule({
     float=true, center=true
 })
 hl.layer_rule({name="atlas-wofi",match={namespace="wofi"},blur=true})
+hl.layer_rule({name="atlas-waybar",match={namespace="waybar"},blur=false})
