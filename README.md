@@ -68,6 +68,14 @@ chmod +x install.sh
 
 ---
 
+## ☕ Support
+
+If you find this project useful, consider supporting my work on **Ko-fi**:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/abraaolucas)
+
+---
+
 ## 📄 License
 
 MIT License — see [LICENSE](LICENSE).
