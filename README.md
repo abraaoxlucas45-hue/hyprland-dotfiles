@@ -1,5 +1,7 @@
 # ⚡ Arch Linux · Hyprland 0.57 (Lua) Dotfiles
 
+![Hyprland Desktop Preview](assets/preview.jpg)
+
 Clean, lightweight, dynamic-accent **Hyprland 0.57 Lua** desktop configuration for Arch Linux — designed for low power draw, fast responsiveness, and cohesive neon/dark styling across every component.
 
 ---
