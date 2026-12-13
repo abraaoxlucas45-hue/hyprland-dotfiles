@@ -1,0 +1,134 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 40,
+  "spacing": 0,
+  "modules-left": [
+    "custom/apps",
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "tray",
+    "custom/updates",
+    "cpu",
+    "temperature",
+    "memory",
+    "pulseaudio",
+    "pulseaudio#mic",
+    "bluetooth",
+    "network",
+    "battery",
+    "custom/notifications",
+    "custom/lock"
+  ],
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-click": "activate",
+    "persistent-workspaces": {
+      "*": 5
+    }
+  },
+  "hyprland/window": {
+    "max-length": 35
+  },
+  "custom/updates": {
+    "exec": "python3 ~/.config/waybar/updates.py",
+    "return-type": "json",
+    "interval": 3600,
+    "hide-empty-text": true,
+    "on-click": "true",
+    "exec-on-event": true
+  },
+  "custom/notifications": {
+    "format": "",
+    "tooltip-format": "Ver notificações",
+    "on-click": "python3 ~/.config/waybar/notifications.py"
+  },
+  "clock": {
+    "format": "<span foreground='#ffbf47'></span>  {:%H:%M   ·   %a  %d/%m}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "cpu": {
+    "format": "  {usage}%",
+    "interval": 3
+  },
+  "temperature": {
+    "thermal-zone": 1,
+    "critical-threshold": 75,
+    "format": " {temperatureC}°"
+  },
+  "memory": {
+    "format": "  {percentage}%"
+  },
+  "pulseaudio": {
+    "format": "  {volume}%",
+    "format-muted": "󰝟  Mudo",
+    "on-click": "swayosd-client --output-volume mute-toggle",
+    "on-click-right": "pavucontrol"
+  },
+  "bluetooth": {
+    "format": "",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱 {num_connections} · {device_alias}",
+    "max-length": 23,
+    "tooltip-format": "Bluetooth ligado",
+    "tooltip-format-off": "Bluetooth desligado",
+    "tooltip-format-disabled": "Bluetooth indisponível",
+    "tooltip-format-connected": "Bluetooth · {num_connections} conectado(s)\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+  },
+  "network": {
+    "format-wifi": "  {essid}",
+    "format-ethernet": "󰈀 LAN",
+    "format-disconnected": "󰖪  Offline",
+    "max-length": 17
+  },
+  "custom/lock": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "hyprlock",
+    "on-click-right": "~/.config/hypr/atlas-menu power"
+  },
+  "margin": "7 10 0 10",
+  "custom/apps": {
+    "format": "󰣇",
+    "on-click": "wofi --show drun",
+    "tooltip-format": "Aplicativos  ·  Super + D"
+  },
+  "tray": {
+    "spacing": 8,
+    "icon-size": 16
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": [
+      "󰁺",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰂂",
+      "󰁹"
+    ],
+    "states": {
+      "warning": 25,
+      "critical": 10
+    }
+  },
+  "pulseaudio#mic": {
+    "format": "{format_source}",
+    "format-muted": "{format_source}",
+    "format-source": "",
+    "format-source-muted": "",
+    "tooltip-format": "Microfone · {volume_source}%",
+    "on-click": "swayosd-client --input-volume mute-toggle",
+    "on-click-right": "pavucontrol -t 4",
+    "scroll-step": 0
+  }
+}

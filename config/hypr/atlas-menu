@@ -1,0 +1,24 @@
+#!/bin/bash
+set -eo pipefail
+menu() { wofi --dmenu --width 460 --height 300 --prompt "$1" --cache-file /dev/null; }
+case "$1" in
+ clipboard) cliphist list | menu Histórico | cliphist decode | wl-copy ;;
+ power)
+ choice=$(printf '%s\n' '󰌾  Bloquear' '󰤄  Suspender' '󰜉  Reiniciar' '󰐥  Desligar' | menu Energia)
+ case "$choice" in
+ '󰌾  Bloquear') exec hyprlock ;;
+ '󰤄  Suspender') exec systemctl suspend ;;
+ '󰜉  Reiniciar') action=reboot ;;
+ '󰐥  Desligar') action=poweroff ;;
+ *) exit ;;
+ esac
+ [[ $(printf 'Cancelar\nConfirmar\n' | menu "$choice?") == Confirmar ]] && systemctl "$action" ;;
+ capture)
+ umask 077
+ dir="$(xdg-user-dir PICTURES)/Capturas"
+ mkdir -p "$dir"
+ area=$(slurp)
+ file="$dir/Atlas-$(date +%Y%m%d-%H%M%S-%N).png"
+ grim -g "$area" "$file"
+ swappy -f "$file" ;;
+esac

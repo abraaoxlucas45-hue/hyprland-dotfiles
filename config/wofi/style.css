@@ -1,0 +1,31 @@
+window {
+  background-color: rgba(20,20,24,0.96);
+  border: 2px solid #ffbf47;
+  border-radius: 15px;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+}
+
+#input {
+  margin: 8px;
+  padding: 8px 10px;
+  background-color: #121216;
+  color: #f3f4f6;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 8px;
+}
+
+#entry {
+  padding: 9px 12px;
+  color: #d1d5db;
+}
+
+#entry:selected {
+  background-color: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
+  border-radius: 6px;
+}
+
+#inner-box { margin: 0 8px 8px; }
+#input:focus { border-color: #ffbf47; box-shadow: none; }
+#text:selected { color: #ffda8c; }
